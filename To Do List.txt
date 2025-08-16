@@ -1,0 +1,121 @@
+// Source code is decompiled from a .class file using FernFlower decompiler.
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.JTableHeader;
+
+public class ToDoListSwing extends JFrame {
+   private DefaultTableModel tableModel;
+   private int taskCounter = 0;
+
+   public ToDoListSwing() {
+      this.setTitle("To-Do List");
+      this.setDefaultCloseOperation(3);
+      this.setLayout(new BorderLayout());
+      this.setSize(800, 500);
+      this.setLocationRelativeTo((Component)null);
+      JPanel var1 = new JPanel(new BorderLayout());
+      var1.setBackground(Color.black);
+      this.add(var1);
+      JLabel var2 = new JLabel("To-Do List", 0);
+      var2.setFont(new Font("Segoe UI", 1, 36));
+      var2.setBackground(new Color(255, 128, 0));
+      var2.setForeground(Color.WHITE);
+      var2.setBorder(BorderFactory.createEmptyBorder(20, 0, 20, 0));
+      var1.add(var2, "North");
+      String[] var3 = new String[]{"S.No", "Task", "Details", "Date-Time", "Remove"};
+      this.tableModel = new DefaultTableModel(var3, 0);
+      JTable var4 = this.createTaskTable();
+      JScrollPane var5 = new JScrollPane(var4);
+      var5.setBackground(Color.WHITE);
+      var5.getViewport().setBackground(Color.WHITE);
+      var1.add(var5, "Center");
+      JButton var6 = new JButton("+ Add Task +");
+      var6.setFont(new Font("Arial", 1, 16));
+      var6.setBackground(new Color(255, 128, 0));
+      var6.setForeground(Color.BLACK);
+      var6.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(Color.BLACK, 2), BorderFactory.createEmptyBorder(10, 20, 10, 20)));
+      var6.setFocusPainted(false);
+      var6.setPreferredSize(new Dimension(150, 40));
+      var6.addActionListener((var1x) -> {
+         this.showTaskDialog();
+      });
+      JPanel var7 = new JPanel(new FlowLayout(1, 0, 10));
+      var7.setBackground(Color.BLACK);
+      var7.add(var6);
+      var1.add(var7, "South");
+   }
+
+   private JTable createTaskTable() {
+      JTable var1 = new JTable(this.tableModel);
+      var1.setRowHeight(30);
+      var1.setFont(new Font("Arial", 0, 14));
+      JTableHeader var2 = var1.getTableHeader();
+      var2.setFont(new Font("Arial", 1, 16));
+      var2.setBackground(new Color(255, 128, 0));
+      var2.setForeground(Color.BLACK);
+      var1.setDefaultRenderer(Object.class, new ToDoListSwing$1(this));
+      var1.setGridColor(new Color(200, 200, 200));
+      var1.getColumnModel().getColumn(4).setCellRenderer(new ToDoListSwing$ButtonRenderer(this));
+      var1.getColumnModel().getColumn(4).setCellEditor(new ToDoListSwing$ButtonEditor(this, this.tableModel, var1));
+      return var1;
+   }
+
+   private void showTaskDialog() {
+      JPanel var1 = new JPanel(new GridLayout(3, 2, 10, 10));
+      var1.setPreferredSize(new Dimension(400, 200));
+      var1.setBackground(new Color(255, 128, 0));
+      var1.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(Color.BLACK, 4), BorderFactory.createEmptyBorder(10, 20, 10, 20)));
+      JTextField var2 = new JTextField();
+      JTextField var3 = new JTextField();
+      JLabel var4 = new JLabel("Task:");
+      JLabel var5 = new JLabel("Details:");
+      var4.setForeground(Color.BLACK);
+      var5.setForeground(Color.BLACK);
+      var2.setBackground(Color.WHITE);
+      var2.setForeground(Color.BLACK);
+      var3.setBackground(Color.WHITE);
+      var3.setForeground(Color.BLACK);
+      var1.add(var4);
+      var1.add(var2);
+      var1.add(var5);
+      var1.add(var3);
+      int var6 = JOptionPane.showConfirmDialog(this, var1, "Add Task", 2);
+      if (var6 == 0) {
+         this.addTask(var2.getText(), var3.getText());
+      }
+
+   }
+
+   private void addTask(String var1, String var2) {
+      if (!var1.isEmpty() && !var2.isEmpty()) {
+         String var3 = (new SimpleDateFormat("dd-MM-yyyy hh:mm a")).format(new Date());
+         this.tableModel.addRow(new Object[]{++this.taskCounter, var1, var2, var3, "Remove"});
+      } else {
+         JOptionPane.showMessageDialog(this, "Both fields are required!", "Error", 0);
+      }
+   }
+
+   public static void main(String[] var0) {
+      SwingUtilities.invokeLater(() -> {
+         (new ToDoListSwing()).setVisible(true);
+      });
+   }
+}
